@@ -1,9 +1,59 @@
 # Cross-Asset Dual Momentum v1
 
+## Executive Summary
+
+A frozen dual-momentum allocation sleeve complements the separately documented 50/50 multi-strategy portfolio.
+
+## Research Question
+
+Can relative and absolute ETF momentum support a practical long-only allocation rule?
+
+## Mathematical Framework
+
+The score equal-weights 63-, 126- and 252-session excess returns versus BIL. Up to three positive-ranked ETFs get one-third each.
+
+## Data & Assumptions
+
+Historical ETF total returns and 5, 10 and 20 bps one-way cost scenarios.
+
+## Model Architecture
+
+Signals produce monthly ETF allocations, with residual exposure in BIL and execution at the next session close.
+
+## Experimental Design
+
+Evaluate the frozen allocation rule and cost stresses. The [companion study](https://github.com/Joannahenrydi/multi-strategy-portfolio-v1) consolidates TSMOM and Dual Momentum holdings.
+
+## Results
+
+At 5 bps one way, reused 2017–2020 development produced 10.26% net CAGR and 0.820 net Sharpe.
+
+## Validation
+
+Historical comparisons include 60/40, equal-weight buy-and-hold and cost stresses.
+
+## Failure Analysis
+
+The dual-momentum candidate did not dominate both benchmarks on development CAGR or Sharpe. Development factor-regression alpha was −2.58%.
+
+## Reproducibility
+
+See [Reproduce](#reproduce) for the original workflow.
+
+## Limitations
+
+Reused development data and modeled costs limit inference about prospective returns.
+
+## Research Status
+
+**Historical development.** Frozen candidate pending prospective evidence.
+
+## Detailed Research Notes
+
 A frozen, long-only asset-allocation study using relative and absolute momentum. The strategy uses
 SPY, QQQ, EFA, EEM, GLD, DBC, IEF, TLT and VNQ as risk assets, with BIL as the defensive asset.
 
-## Frozen rule
+### Frozen rule
 
 - Equal-weight 63/126/252-session total-return momentum relative to BIL.
 - Select at most the three highest strictly positive scores.
@@ -12,7 +62,7 @@ SPY, QQQ, EFA, EEM, GLD, DBC, IEF, TLT and VNQ as risk assets, with BIL as the d
 - Explicit portfolio drift and 5/10/20 bp one-way transaction-cost runs.
 - No parameter optimization after results were observed.
 
-## Historical evidence
+### Historical evidence
 
 | Period | One-way cost | CAGR | Sharpe | Max drawdown |
 |---|---:|---:|---:|---:|
@@ -27,7 +77,7 @@ was -2.58%. The correct status is `HISTORICAL_CANDIDATE_PENDING_PROSPECTIVE`, no
 All displayed periods were already available during research. They are development evidence, not
 an independent OOS claim. `orders_allowed=false` until a future prospective record exists.
 
-## Repository contents
+### Repository contents
 
 - `backtest/dual_momentum.py` — causal signal, selection, execution and drift accounting.
 - `scripts/evaluate_dual_momentum_v1.py` — frozen evaluation and benchmark comparison.
@@ -35,7 +85,7 @@ an independent OOS claim. `orders_allowed=false` until a future prospective reco
 - `reports/dual_momentum_v1/` — complete results and machine-readable decision.
 - `tests/` — causality, execution timing, BIL fallback and exposure constraints.
 
-## Reproduce
+### Reproduce
 
 The evaluator expects the long-form frozen ETF file with columns including `date`, `symbol` and
 `adj_close`, plus the committed frozen TSMOM v33 T1 daily benchmark.
