@@ -4,6 +4,11 @@
 
 A frozen dual-momentum allocation sleeve complements the separately documented 50/50 multi-strategy portfolio.
 
+## Key Findings
+
+- Dual Momentum returned **10.26% net CAGR** and **0.820 net Sharpe** at 5 bps one-way costs on reused 2017–2020 development data.
+- The [companion 50/50 portfolio](https://github.com/Joannahenrydi/multi-strategy-portfolio-v1) recorded **0.945 net Sharpe** in the same window at 5 bps one way before impact, plus a 1% annual short-borrow proxy. Prospective validation is pending.
+
 ## Research Question
 
 Can relative and absolute ETF momentum support a practical long-only allocation rule?
