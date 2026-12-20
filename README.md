@@ -1,5 +1,7 @@
 # Cross-Asset Dual Momentum v1
 
+**[Validation audit · Dual momentum v1](validation/README.md)** — Reused validation Sharpe 0.820 (95% block interval 0.013 to 1.759). No independent OOS observation is claimed.
+
 ## Executive Summary
 
 A frozen dual-momentum allocation sleeve complements the separately documented 50/50 multi-strategy portfolio.
